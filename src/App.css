@@ -11,6 +11,20 @@
 }
 
 
+.resources {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  align-self: flex-start;
+  margin: 0.75rem;
+  border-radius: 6px;
+}
+
 .ground {
   width: 100%;
   background: green;

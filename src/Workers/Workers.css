@@ -10,53 +10,16 @@
 
 .worker {
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: 35px;
+  height: 75px;
   background: #8b6914;
   bottom: 0;
   left: 0;
-  animation: worker-travel var(--duration, 4s) var(--delay, 0s) ease-in-out infinite;
-}
-
-/* Each worker gets unique timing and distance */
-.worker--1 {
-  --delay: 0s;
-  --duration: 5s;
-  --distance: 55vw;
-}
-
-.worker--2 {
-  --delay: 0.8s;
-  --duration: 4s;
-  --distance: -45vw;
-}
-
-.worker--3 {
-  --delay: 1.6s;
-  --duration: 6s;
-  --distance: 70vw;
-}
-
-.worker--4 {
-  --delay: 0.4s;
-  --duration: 3.5s;
-  --distance: -60vw;
-}
-
-.worker--5 {
-  --delay: 2.2s;
-  --duration: 5.5s;
-  --distance: 40vw;
-}
-
-.worker--6 {
-  --delay: 1.2s;
-  --duration: 4.5s;
-  --distance: -75vw;
+  animation: worker-travel 9s var(--delay, 0s) ease-in-out infinite;
 }
 
 @keyframes worker-travel {
   0%   { transform: translateX(0); }
-  50%  { transform: translateX(var(--distance)); }
+  50%  { transform: translateX(calc(var(--direction, 1) * 60vw)); }
   100% { transform: translateX(0); }
 }

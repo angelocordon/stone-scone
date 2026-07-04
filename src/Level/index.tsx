@@ -4,20 +4,33 @@ import './Level.css';
 interface LevelProps {
 	onAddAbove: () => void;
 	isBuilding?: boolean;
+	isQueued?: boolean;
 }
 
-function Level({ onAddAbove, isBuilding = false }: LevelProps) {
+function Level({
+	onAddAbove,
+	isBuilding = false,
+	isQueued = false,
+}: LevelProps) {
 	const [isHovered, setIsHovered] = useState(false);
+
+	const levelClass = [
+		'level',
+		isBuilding && 'level--building',
+		isQueued && 'level--queued',
+	]
+		.filter(Boolean)
+		.join(' ');
 
 	return (
 		<div className="level-wrapper">
-			{isBuilding && (
+			{(isBuilding || isQueued) && (
 				<div className="level-progress-bar-track">
-					<div className="level-progress-bar" />
+					{isBuilding && <div className="level-progress-bar" />}
 				</div>
 			)}
 			<div
-				className={`level${isBuilding ? ' level--building' : ''}`}
+				className={levelClass}
 				onMouseEnter={() => setIsHovered(true)}
 				onMouseLeave={() => setIsHovered(false)}
 			>
