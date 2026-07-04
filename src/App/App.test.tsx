@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import App from './App'
+import App from './index'
 
 describe('App Component', () => {
   it('renders level text', () => {

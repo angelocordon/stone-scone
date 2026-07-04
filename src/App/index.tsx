@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './App.css';
-import Tower from './Tower';
-import Workers from './Workers';
+import Tower from '../Tower';
+import Workers from '../Workers';
 
 function App() {
 	const [resources, setResources] = useState({ stone: 0, wood: 0 });
