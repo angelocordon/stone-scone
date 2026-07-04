@@ -13,6 +13,15 @@ function App() {
 		}));
 	}
 
+	function handleSpendResources(stone: number, wood: number): boolean {
+		if (resources.stone < stone || resources.wood < wood) return false;
+		setResources((prev) => ({
+			stone: prev.stone - stone,
+			wood: prev.wood - wood,
+		}));
+		return true;
+	}
+
 	return (
 		<div className="world">
 			<div className="resources">
@@ -20,7 +29,7 @@ function App() {
 				<span>🪵 Wood: {resources.wood}</span>
 			</div>
 			<div className="overworld">
-				<Tower />
+				<Tower resources={resources} onSpendResources={handleSpendResources} />
 				<Workers onTripComplete={handleTripComplete} />
 			</div>
 

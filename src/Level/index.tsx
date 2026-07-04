@@ -5,14 +5,27 @@ interface LevelProps {
 	onAddAbove: () => void;
 	isBuilding?: boolean;
 	isQueued?: boolean;
+	canAfford?: boolean;
 }
 
 function Level({
 	onAddAbove,
 	isBuilding = false,
 	isQueued = false,
+	canAfford = true,
 }: LevelProps) {
 	const [isHovered, setIsHovered] = useState(false);
+	const [showError, setShowError] = useState(false);
+
+	function handleAddClick(e: React.MouseEvent) {
+		e.stopPropagation();
+		if (!canAfford) {
+			setShowError(true);
+			setTimeout(() => setShowError(false), 2000);
+			return;
+		}
+		onAddAbove();
+	}
 
 	const levelClass = [
 		'level',
@@ -35,15 +48,17 @@ function Level({
 				onMouseLeave={() => setIsHovered(false)}
 			>
 				{isHovered && (
-					<button
-						className="level-add-btn"
-						onClick={(e) => {
-							e.stopPropagation();
-							onAddAbove();
-						}}
-					>
-						+
-					</button>
+					<>
+						<button
+							className={`level-add-btn${!canAfford ? ' level-add-btn--unaffordable' : ''}`}
+							onClick={handleAddClick}
+						>
+							+
+						</button>
+						{showError && (
+							<div className="level-cost-error">Not enough resources</div>
+						)}
+					</>
 				)}
 				{isBuilding && <div className="level-build-fill" />}
 				<div className="window"></div>
