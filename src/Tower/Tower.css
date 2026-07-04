@@ -1,0 +1,10 @@
+.tower {
+  max-width: 200px;
+  min-width: 200px;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  border: 3px dashed blue;
+  padding: 0 0.5rem;
+}

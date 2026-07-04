@@ -1,0 +1,28 @@
+.world {
+  border: 1px dashed blue;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100vw;
+  box-sizing: border-box;
+}
+
+
+.ground {
+  width: 100%;
+  background: green;
+  flex: 0 0 25vh;
+}
+
+.overworld {
+  border: 1px dashed red;
+  width: 100%;
+  flex: 1 0 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-top: 15rem;
+  box-sizing: border-box;
+}

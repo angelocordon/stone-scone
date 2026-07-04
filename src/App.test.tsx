@@ -2,10 +2,10 @@ import { render, screen } from '@testing-library/react'
 import App from './App'
 
 describe('App Component', () => {
-  it('renders App heading', () => {
+  it('renders level text', () => {
     render(<App />)
-    const heading = screen.getByRole('heading', { name: /app/i, level: 1 })
-    expect(heading).toBeInTheDocument()
+    const levelElement = screen.getByText(/this is a level/i)
+    expect(levelElement).toBeInTheDocument()
   })
 })
 
