@@ -20,9 +20,11 @@
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  align-self: flex-start;
-  margin: 0.75rem;
   border-radius: 6px;
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
 }
 
 .ground {
